@@ -1,0 +1,141 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-01T07:52:23.203Z",
+  "summary": "The diff implements most of the requested requirements including the full editor interface, backend Motoko actor, authentication, dashboard, and all major UI pages. Several specific acceptance criteria details are missing or only partially implemented based on the truncated diff evidence.",
+  "missing_requirements": [
+    {
+      "requirement": "REQ-10: Transitions should be draggable onto the cut point between two adjacent clips on the timeline, showing a transition block on the timeline. Duration adjustable in properties panel. Applied transitions removable via context menu or delete key.",
+      "reason": "TransitionsLibrary.tsx implements drag start and click-to-apply, but the TimelinePanel (truncated) does not clearly show drop-target handling on cut points rendering a transition block on the timeline. Properties panel transition duration adjustment is also not confirmed.",
+      "evidence": [
+        "frontend/src/components/editor/TransitionsLibrary.tsx",
+        "frontend/src/components/editor/TimelinePanel.tsx"
+      ]
+    },
+    {
+      "requirement": "REQ-5: Template cards for YouTube (16:9), TikTok (9:16), and Instagram (1:1, 4:5) shown with format labels on Dashboard; storage usage bar or indicator shown",
+      "reason": "The Dashboard page file is omitted from the diff due to limits. Cannot confirm template cards or storage usage indicator implementation.",
+      "evidence": []
+    },
+    {
+      "requirement": "REQ-8: Keyframe diamonds are rendered on the clip's track row in the timeline",
+      "reason": "EditorContext defines keyframes and PropertiesPanel has keyframe UI, but TimelinePanel (truncated) does not show clear evidence of diamond markers rendered on clip rows.",
+      "evidence": [
+        "frontend/src/components/editor/TimelinePanel.tsx",
+        "frontend/src/components/editor/PropertiesPanel.tsx"
+      ]
+    },
+    {
+      "requirement": "REQ-18: FAQ section, Getting Started cards, keyboard shortcuts table, and contact form with validation",
+      "reason": "Help page is omitted from the diff due to limits. Cannot confirm implementation.",
+      "evidence": []
+    },
+    {
+      "requirement": "REQ-3: Features page showcasing all major capabilities with responsive grid layout",
+      "reason": "Features page is omitted from the diff due to limits. Cannot confirm implementation.",
+      "evidence": []
+    },
+    {
+      "requirement": "REQ-4: Pricing page with three tiers (Free, Pro, Enterprise), Pro highlighted, Free CTA links to editor/dashboard, Enterprise shows Contact Us",
+      "reason": "Pricing page is omitted from the diff due to limits. Cannot confirm implementation.",
+      "evidence": []
+    },
+    {
+      "requirement": "REQ-2: Home page with full-viewport hero section with animated background, headline, CTA, and below-fold feature highlights",
+      "reason": "Home page is omitted from the diff due to limits. Cannot confirm implementation.",
+      "evidence": []
+    },
+    {
+      "requirement": "REQ-21: Hero background image used as Home page hero section background; Features background texture applied on Features page",
+      "reason": "Home and Features pages are omitted from the diff. Cannot confirm these images are used as section backgrounds.",
+      "evidence": []
+    },
+    {
+      "id": "REQ-20",
+      "requirement": "createProject should return a new project ID",
+      "reason": "In backend/main.mo, createProject is defined as returning async () (unit type), not a project ID. The AC states it should return a new project ID.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "REQ-12: A slow-motion label appears below 1x and a time-lapse label appears above 1x in the properties panel",
+      "reason": "PropertiesPanel.tsx is truncated and the speed label display is not confirmed in the visible portion.",
+      "evidence": [
+        "frontend/src/components/editor/PropertiesPanel.tsx"
+      ]
+    },
+    {
+      "requirement": "REQ-11: Master volume fader controls overall output level in the Audio Mixer",
+      "reason": "AudioMixer.tsx is truncated before the master volume section is fully shown. The master fader presence cannot be confirmed.",
+      "evidence": [
+        "frontend/src/components/editor/AudioMixer.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "ProfileSetupModal — a modal prompting newly authenticated users to set up their profile name",
+      "reason": "No requirement in the BuildRequest mentions a profile setup flow or user name configuration modal.",
+      "evidence": [
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "UserProfile data type and saveCallerUserProfile / getCallerUserProfile backend functions for storing user display names",
+      "reason": "REQ-20 only specifies project CRUD operations. User profile storage and retrieval are not part of any listed requirement.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "caffeine.ai attribution link in the Footer",
+      "reason": "No requirement mentions including a caffeine.ai attribution link in the footer.",
+      "evidence": [
+        "frontend/src/components/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/GlassPanel.tsx",
+    "frontend/src/components/Navbar.tsx",
+    "frontend/src/components/NewProjectModal.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/ProtectedRoute.tsx",
+    "frontend/src/components/editor/AITools.tsx",
+    "frontend/src/components/editor/AudioMixer.tsx",
+    "frontend/src/components/editor/EditorToolbar.tsx",
+    "frontend/src/components/editor/EffectsLibrary.tsx",
+    "frontend/src/components/editor/ExportModal.tsx",
+    "frontend/src/components/editor/PreviewWindow.tsx",
+    "frontend/src/components/editor/PropertiesPanel.tsx",
+    "frontend/src/components/editor/TimelinePanel.tsx",
+    "frontend/src/components/editor/ToolsPanel.tsx",
+    "frontend/src/components/editor/TransitionsLibrary.tsx",
+    "frontend/src/contexts/EditorContext.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "frontend/src/pages/Editor.tsx",
+    "frontend/src/pages/Features.tsx",
+    "frontend/src/pages/Help.tsx",
+    "frontend/src/pages/Home.tsx",
+    "frontend/src/pages/Pricing.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

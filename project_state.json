@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "InfinityEdit is a modern, high-performance web-based video editing platform with a dark professional UI (neon blue/purple accents, glassmorphism), unlimited layers, full timeline editor, AI tools, collaboration mode, and multiple pages including Home, Features, Pricing, Dashboard, Editor, and Help/Support.",
+  "architectural_notes": [
+    "Use React / Next.js as the primary frontend framework",
+    "Cloud-based processing and storage integration required",
+    "Secure authentication system needed for user accounts and collaboration",
+    "Performance target: smooth editing with 50+ active layers"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Abstract infinity symbol logo mark with neon blue-to-purple gradient on a transparent/dark background (infinityedit-logo.dim_256x64.png)\n- Dark futuristic video editing workspace hero background — multiple glowing monitors, dark studio, neon light streaks in blue and purple (hero-bg.dim_1920x1080.png)\n- Subtle dark tech grid/hexagon texture for section backgrounds — very dark near-black with faint neon blue grid lines (features-bg-texture.dim_1920x600.png)\n- Abstract waveform and timeline graphic illustration in neon blue and purple on dark background, for the audio mixer feature card (audio-mixer-preview.dim_800x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-a-dark-mode-professional-ui-with-neon-blue-00bfff-and-purple-9b59b6-accents-glassmorphism-panels-smooth-css-transitions-animations-and-a-futuristic-minimal-aesthetic-consistent-across-all-pages-the-design-should-resemble-professional-nles-like-premiere-pro-davinci-resolve",
+      "title": "Implement a dark-mode professional UI with neon blue (#00BFFF) and purple (#9B59B6) accents, glassmorphism panels, smooth CSS transitions/animations, and a futuristic minimal aesthetic consistent across all pages. The design should resemble professional NLEs like Premiere Pro / DaVinci Resolve.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-home-page-with-a-full-viewport-hero-section-featuring-an-animated-video-background-a-bold-headline-introducing-infinityedit-a-cta-to-get-started-or-go-to-the-editor-and-a-brief-overview-of-key-platform-highlights-below-the-fold",
+      "title": "Build a Home page with a full-viewport hero section featuring an animated/video-background, a bold headline introducing InfinityEdit, a CTA to get started or go to the editor, and a brief overview of key platform highlights below the fold.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-features-page-that-showcases-all-major-platform-capabilities-unlimited-layers-timeline-editor-effects-library-ai-tools-collaboration-templates-and-export-options-each-with-an-icon-title-and-short-description",
+      "title": "Build a Features page that showcases all major platform capabilities: unlimited layers, timeline editor, effects library, AI tools, collaboration, templates, and export options — each with an icon, title, and short description.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-pricing-page-with-three-tiers-free-pro-and-enterprise-each-tier-should-list-included-features-monthly-price-or-contact-us-for-enterprise-and-a-cta-button-highlight-the-pro-tier-as-recommended",
+      "title": "Build a Pricing page with three tiers: Free, Pro, and Enterprise. Each tier should list included features, monthly price (or 'Contact Us' for Enterprise), and a CTA button. Highlight the Pro tier as recommended.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-user-dashboard-page-accessible-after-login-via-internet-identity-that-displays-the-user-s-recent-projects-a-new-project-button-cloud-storage-usage-indicator-and-a-templates-section-for-youtube-tiktok-and-instagram-format-presets",
+      "title": "Build a user Dashboard page (accessible after login via Internet Identity) that displays the user's recent projects, a 'New Project' button, cloud storage usage indicator, and a templates section for YouTube, TikTok, and Instagram format presets.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-core-editor-interface-page-with-a-multi-track-timeline-at-the-bottom-supporting-unlimited-video-audio-image-and-text-layers-a-real-time-preview-window-in-the-center-a-tools-effects-panel-on-the-left-and-a-properties-keyframe-panel-on-the-right",
+      "title": "Build the core Editor interface page with: a multi-track timeline at the bottom supporting unlimited video, audio, image, and text layers; a real-time preview window in the center; a tools/effects panel on the left; and a properties/keyframe panel on the right.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-timeline-editing-interactions-drag-and-drop-repositioning-of-clips-on-tracks-trimming-drag-clip-edges-to-shorten-extend-splitting-a-clip-at-the-playhead-position-and-merging-adjacent-clips-of-the-same-type",
+      "title": "Implement timeline editing interactions: drag-and-drop repositioning of clips on tracks, trimming (drag clip edges to shorten/extend), splitting a clip at the playhead position, and merging adjacent clips of the same type.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-keyframe-animation-panel-when-a-clip-is-selected-users-can-add-keyframes-on-the-timeline-for-properties-such-as-position-scale-opacity-and-rotation-keyframes-should-be-visually-represented-as-diamond-markers-on-the-timeline",
+      "title": "Implement a keyframe animation panel: when a clip is selected, users can add keyframes on the timeline for properties such as position, scale, opacity, and rotation. Keyframes should be visually represented as diamond markers on the timeline.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-video-effects-library-panel-listing-effects-including-blur-glitch-cinematic-luts-color-grading-and-vignette-each-effect-should-be-selectable-and-applied-to-a-chosen-clip-with-adjustable-intensity-via-a-slider",
+      "title": "Build a Video Effects library panel listing effects including blur, glitch, cinematic LUTs, color grading, and vignette. Each effect should be selectable and applied to a chosen clip, with adjustable intensity via a slider.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-transitions-effects-library-panel-with-at-least-8-transition-types-e-g-fade-dissolve-wipe-zoom-glitch-cut-slide-transitions-should-be-draggable-onto-the-cut-point-between-two-adjacent-clips-on-the-timeline",
+      "title": "Build a Transitions effects library panel with at least 8 transition types (e.g., fade, dissolve, wipe, zoom, glitch cut, slide). Transitions should be draggable onto the cut point between two adjacent clips on the timeline.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-audio-mixer-panel-displaying-each-audio-track-as-a-horizontal-waveform-visualization-simulated-with-a-canvas-svg-bar-pattern-with-volume-and-pan-controls-per-track-and-a-master-volume-fader",
+      "title": "Build an Audio Mixer panel displaying each audio track as a horizontal waveform visualization (simulated with a canvas/SVG bar pattern), with volume and pan controls per track, and a master volume fader.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-speed-control-to-clip-properties-a-speed-multiplier-input-e-g-0-1x-for-slow-motion-up-to-8x-for-time-lapse-that-adjusts-the-apparent-duration-of-a-video-or-audio-clip-on-the-timeline",
+      "title": "Add speed control to clip properties: a speed multiplier input (e.g., 0.1x for slow motion up to 8x for time-lapse) that adjusts the apparent duration of a video or audio clip on the timeline.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-green-screen-chroma-key-tool-in-the-effects-panel-when-applied-to-a-video-clip-it-shows-color-picker-to-select-the-key-color-a-tolerance-slider-and-a-spill-suppression-toggle",
+      "title": "Add a Green Screen (Chroma Key) tool in the effects panel: when applied to a video clip, it shows color picker to select the key color, a tolerance slider, and a spill suppression toggle.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-ai-tools-panel-in-the-editor-with-three-feature-cards-auto-subtitles-background-remover-and-ai-voiceover-each-card-should-show-a-description-an-action-button-and-a-coming-soon-or-simulated-progress-state-since-actual-ai-processing-is-not-available-on-chain",
+      "title": "Add an AI Tools panel in the editor with three feature cards: Auto Subtitles, Background Remover, and AI Voiceover. Each card should show a description, an action button, and a 'Coming Soon' or simulated progress state (since actual AI processing is not available on-chain).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-export-modal-accessible-from-the-editor-toolbar-with-options-for-resolution-720p-1080p-4k-format-mp4-mov-webm-gif-quality-low-medium-high-and-a-simulated-export-progress-bar-that-completes-after-a-few-seconds",
+      "title": "Implement an Export modal accessible from the editor toolbar with options for: resolution (720p, 1080p, 4K), format (MP4, MOV, WebM, GIF), quality (low/medium/high), and a simulated export progress bar that completes after a few seconds.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-auto-save-and-unlimited-undo-redo-for-the-editor-state-project-state-tracks-clips-effects-keyframes-should-be-persisted-to-the-backend-automatically-every-30-seconds-and-on-significant-changes-undo-redo-should-step-through-the-full-history-with-ctrl-z-ctrl-y",
+      "title": "Implement auto-save and unlimited undo/redo for the editor state. Project state (tracks, clips, effects, keyframes) should be persisted to the backend automatically every 30 seconds and on significant changes. Undo/redo should step through the full history with Ctrl+Z / Ctrl+Y.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-collaboration-mode-ui-indicator-and-simulated-presence-system-show-avatar-icons-in-the-editor-header-representing-active-collaborators-mock-data-a-share-project-button-that-copies-a-link-and-a-read-only-collaborator-cursor-overlay-placeholder",
+      "title": "Implement a Collaboration Mode UI indicator and simulated presence system: show avatar icons in the editor header representing 'active collaborators' (mock data), a 'Share Project' button that copies a link, and a read-only 'Collaborator' cursor overlay placeholder.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-help-support-page-with-sections-for-faq-at-least-6-questions-answers-about-the-editor-a-getting-started-guide-with-step-by-step-cards-a-keyboard-shortcuts-reference-table-and-a-contact-feedback-form-name-email-message-fields-submit-button",
+      "title": "Build a Help/Support page with sections for: FAQ (at least 6 questions/answers about the editor), a Getting Started guide with step-by-step cards, a keyboard shortcuts reference table, and a contact/feedback form (name, email, message fields, submit button).",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-internet-identity-authentication-unauthenticated-users-can-browse-home-features-pricing-and-help-pages-accessing-the-dashboard-or-editor-redirects-to-a-login-prompt-using-internet-identity-after-login-the-user-is-redirected-to-the-dashboard",
+      "title": "Implement Internet Identity authentication. Unauthenticated users can browse Home, Features, Pricing, and Help pages. Accessing the Dashboard or Editor redirects to a login prompt using Internet Identity. After login, the user is redirected to the Dashboard.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-use-a-custom-infinityedit-logo-mark-abstract-infinity-symbol-with-neon-gradient-a-hero-background-image-with-a-dark-futuristic-editing-workspace-aesthetic-and-a-features-section-background-texture",
+      "title": "Generate and use a custom InfinityEdit logo mark (abstract infinity symbol with neon gradient), a hero background image with a dark futuristic editing workspace aesthetic, and a features-section background texture.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Dark mode professional UI with neon blue/purple accents, glassmorphism, smooth animations, responsive layout",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Unlimited video, audio, image, and text layers with drag-and-drop multi-track timeline editor and zoom controls",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Real-time preview window with trimming, splitting, merging, keyframe animation, and speed control",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Video effects library (blur, glitch, LUTs, color grading), transition effects, and audio mixer with waveform display",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Green screen (chroma key) support",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "AI tools: auto subtitles, background remover, AI voiceover",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "4K export and multiple format download options",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Smart features: auto-save, cloud storage integration, unlimited undo/redo, project history",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Templates section for YouTube, TikTok, Instagram formats; user account dashboard; collaboration/multi-user editing mode",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Pages: Home (video background hero), Features, Pricing (Free/Pro/Enterprise), Dashboard, Editor interface, Help/Support",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-30",
+      "summary": "Implement backend data persistence for projects. The Motoko actor should store a list of projects per user (by principal), where each project has an ID, title, format preset, creation date, last-modified date, and a serialized JSON-like state blob for timeline data. Expose CRUD operations: createProject, getProjects, getProject, updateProject, deleteProject.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "InfinityEdit",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,511 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "InfinityEdit — Professional Web-Based Video Editing Platform Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement dark-mode professional UI with neon blue and purple accents, glassmorphism, smooth animations, and NLE-style aesthetic",
+      "acceptanceCriteria": [
+        "All pages use a dark background (#0A0A0F or similar near-black) with neon blue and purple accent colors",
+        "Glass-effect cards/panels with backdrop-blur are visible throughout the UI",
+        "Page transitions and hover states are animated smoothly",
+        "UI is responsive across desktop (1920px+), tablet (768px), and mobile (375px) breakpoints"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global CSS custom properties for neon blue (#00BFFF), purple (#9B59B6), near-black background (#0A0A0F), and glassmorphism variables (backdrop-blur-md, rgba overlays). Add base smooth transition classes and animation keyframes for hover states and page transitions."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors (neonBlue, neonPurple, darkBg), glassmorphism utilities (backdrop-blur, bg-opacity), and animation configurations for smooth transitions. Add responsive breakpoints for 1920px+, 768px, and 375px."
+        },
+        {
+          "path": "frontend/src/components/GlassPanel.tsx",
+          "operation": "create",
+          "description": "Create a reusable GlassPanel component that applies glassmorphism styling (backdrop-blur, semi-transparent background with neon border glow) and accepts children. Use Tailwind classes for responsive padding and border-radius."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Build Home page with full-viewport hero section, animated background, bold headline, CTA, and feature highlights",
+      "acceptanceCriteria": [
+        "Hero section spans full viewport height with a looping animated/video-like background (CSS animation or canvas fallback)",
+        "Headline, subheadline, and at least one CTA button are displayed prominently",
+        "Below-fold section highlights 3–4 platform features with icons and short descriptions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create Home page component with a full-viewport hero section using the generated hero-bg.dim_1920x1080.png as background from frontend/public/assets/generated/hero-bg.dim_1920x1080.png. Include an animated gradient overlay (CSS keyframe), bold headline 'InfinityEdit — Professional Video Editing, Reimagined', subheadline, and CTA button linking to /dashboard. Below-fold section displays 4 feature cards (Unlimited Layers, AI-Powered Tools, Real-Time Collaboration, 4K Export) with icons and descriptions using GlassPanel components."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for '/' rendering the Home component. Ensure navigation bar includes logo and links to Home, Features, Pricing, and Help pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build Features page showcasing unlimited layers, timeline, effects, AI tools, collaboration, templates, and export",
+      "acceptanceCriteria": [
+        "Features are organized in a responsive grid or alternating layout",
+        "Each feature card includes an icon, title, and 1–2 sentence description",
+        "AI tools, timeline, effects, and export sections are all represented"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Features.tsx",
+          "operation": "create",
+          "description": "Create Features page with a hero header section using the generated features-bg-texture.dim_1920x600.png as subtle background from frontend/public/assets/generated/features-bg-texture.dim_1920x600.png. Display 7 feature cards in a responsive grid (2-column on tablet, 3-column on desktop, stacked on mobile): Unlimited Layers, Multi-Track Timeline, Video Effects Library, Transitions, AI Tools (subtitles, background remover, voiceover), Real-Time Collaboration, 4K Export Options. Each card uses GlassPanel with an icon, title, and description."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for '/features' rendering the Features component. Update navigation bar to highlight active route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build Pricing page with Free, Pro, and Enterprise tiers, highlighting Pro as recommended",
+      "acceptanceCriteria": [
+        "Three pricing cards are displayed side by side on desktop, stacked on mobile",
+        "Pro tier is visually highlighted (border glow, badge, or accent color)",
+        "Each card lists feature bullets and a CTA button",
+        "Free tier CTA links to the editor/dashboard; Enterprise CTA shows a 'Contact Us' label"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Pricing.tsx",
+          "operation": "create",
+          "description": "Create Pricing page with three pricing tier cards (Free, Pro, Enterprise) displayed in a flex row on desktop and stacked on mobile. Pro tier card has a neon purple border glow and a 'Recommended' badge. Free tier: $0/month, basic features, CTA 'Get Started' links to /dashboard. Pro tier: $29/month, advanced features (unlimited projects, 4K export, AI tools), CTA 'Upgrade to Pro'. Enterprise tier: 'Contact Us', enterprise features, CTA 'Contact Sales'. Each card uses GlassPanel and lists 5–6 feature bullets with checkmark icons."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for '/pricing' rendering the Pricing component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build user Dashboard page showing recent projects, New Project button, storage indicator, and templates",
+      "acceptanceCriteria": [
+        "Dashboard is protected and only accessible to authenticated users",
+        "Recent projects are listed with thumbnail placeholder, title, and last-edited date",
+        "'New Project' button navigates to the Editor interface",
+        "Template cards for YouTube (16:9), TikTok (9:16), and Instagram (1:1, 4:5) are shown with format labels",
+        "A storage usage bar or indicator is shown in the sidebar or header"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create Dashboard page (protected route requiring authentication). Use the authorization component to verify user access and redirect unauthenticated users to login. Display welcome header with user's profile name. Show a 'New Project' button that opens a modal to select a template (YouTube 16:9, TikTok 9:16, Instagram 1:1 or 4:5) and project title, then navigates to /editor/:projectId. List recent projects fetched via getProjects() backend method, each showing a thumbnail placeholder, title, last-edited date, and 'Open' button. Sidebar shows a storage usage indicator (simulated 45% of 10GB with a progress bar). Template section displays three GlassPanel cards for YouTube, TikTok, and Instagram with format labels and 'Create' buttons."
+        },
+        {
+          "path": "frontend/src/hooks/useProjects.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for project CRUD: useGetProjects (fetches all projects), useGetProject (fetches single project by ID), useCreateProject (calls createProject backend method with id, title, formatPreset, state), useUpdateProject (calls updateProject), useDeleteProject (calls deleteProject). Use the authorization component's useActor hook to access the backend actor."
+        },
+        {
+          "path": "frontend/src/components/NewProjectModal.tsx",
+          "operation": "create",
+          "description": "Create NewProjectModal component with template selection (YouTube, TikTok, Instagram with radio buttons), project title input, and 'Create Project' button. On submit, generate a unique project ID (nanoid or UUID), call useCreateProject with empty state JSON, and navigate to /editor/:projectId."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add protected route for '/dashboard' rendering the Dashboard component. Wrap with authentication guard that checks Internet Identity login status and redirects to login prompt if unauthenticated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build core Editor interface with multi-track timeline, preview window, tools panel, and properties panel",
+      "acceptanceCriteria": [
+        "Editor layout has four distinct zones: top toolbar, center preview, left tools panel, right properties panel, and bottom timeline",
+        "Timeline supports multiple track rows (video, audio, image, text) rendered as colored blocks",
+        "Zoom in/out controls adjust the timeline's horizontal scale",
+        "Clicking a track block selects it and shows properties in the right panel",
+        "Timeline tracks can be added or removed dynamically"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Editor.tsx",
+          "operation": "create",
+          "description": "Create Editor page (protected route) with a four-zone layout: top EditorToolbar, center PreviewWindow, left ToolsPanel, right PropertiesPanel, and bottom TimelinePanel. Use CSS Grid for layout with fixed toolbar/timeline heights and flexible center area. Load project state via useGetProject(projectId) from URL params. Initialize EditorContext provider wrapping all editor components to manage global editor state (tracks, clips, selected clip, playhead position, zoom level). Include auto-save logic with useEffect that calls useUpdateProject every 30 seconds and on significant state changes."
+        },
+        {
+          "path": "frontend/src/components/editor/EditorToolbar.tsx",
+          "operation": "create",
+          "description": "Create EditorToolbar component with project title, auto-save indicator ('Saved' / 'Saving…'), undo/redo buttons (Ctrl+Z, Ctrl+Y), export button (opens ExportModal), and share button (collaboration UI). Display infinityedit-logo.dim_256x64.png from frontend/public/assets/generated/infinityedit-logo.dim_256x64.png on the left. Include simulated collaborator avatars on the right (2–3 mock user initials)."
+        },
+        {
+          "path": "frontend/src/components/editor/PreviewWindow.tsx",
+          "operation": "create",
+          "description": "Create PreviewWindow component displaying a 16:9 or 9:16 canvas (based on project format) with a black background and centered 'Preview' placeholder text. Include play/pause button, playhead time display (00:00.00), and timeline position indicator. The canvas will serve as a mock rendering surface; actual video decoding is out of scope."
+        },
+        {
+          "path": "frontend/src/components/editor/ToolsPanel.tsx",
+          "operation": "create",
+          "description": "Create ToolsPanel component with tabs: Media (upload placeholder UI), Effects (video effects library), Transitions (transition effects library), Audio Mixer, AI Tools. Each tab renders a corresponding child component. Use vertical tabs with icons and labels on the left side."
+        },
+        {
+          "path": "frontend/src/components/editor/PropertiesPanel.tsx",
+          "operation": "create",
+          "description": "Create PropertiesPanel component that displays properties of the currently selected clip from EditorContext. Show clip type, duration, position, scale, rotation, opacity sliders, speed control input, applied effects list, and Keyframes tab. If no clip is selected, show 'No clip selected' placeholder."
+        },
+        {
+          "path": "frontend/src/components/editor/TimelinePanel.tsx",
+          "operation": "create",
+          "description": "Create TimelinePanel component with multi-track rows (video, audio, image, text) rendered as horizontal lanes. Each track displays clip blocks as colored rectangles with clip names. Include zoom in/out buttons (adjust timeline horizontal scale via EditorContext zoom state), playhead scrubber (draggable vertical line), and 'Add Track' button. Timeline ruler shows time markers (00:00, 00:05, 00:10, etc.). Use canvas or SVG for efficient rendering of many clips. Implement horizontal scrolling for longer timelines."
+        },
+        {
+          "path": "frontend/src/contexts/EditorContext.tsx",
+          "operation": "create",
+          "description": "Create EditorContext React context and provider managing global editor state: tracks (array of track objects with id, type, clips array), selectedClipId, playheadPosition, zoomLevel, history stack (for undo/redo). Provide actions: addTrack, removeTrack, addClip, removeClip, updateClip, selectClip, setPlayhead, setZoom, undo, redo. Implement undo/redo history by storing state snapshots in an array with a pointer. Persist state to backend via useUpdateProject on changes."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add protected route for '/editor/:projectId' rendering the Editor component. Ensure authentication guard is applied."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement timeline editing interactions: drag-and-drop, trimming, splitting, and merging clips",
+      "acceptanceCriteria": [
+        "Clips can be dragged horizontally along their track row",
+        "Dragging a clip's left or right edge trims its start or end point",
+        "A 'Split' action at the current playhead position divides a selected clip into two",
+        "Adjacent same-type clips can be merged into one via a context menu or button"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editor/TimelinePanel.tsx",
+          "operation": "modify",
+          "description": "Add drag-and-drop interaction handlers to clip blocks: onMouseDown starts drag, onMouseMove updates clip position, onMouseUp commits position change to EditorContext. Implement edge-drag trimming by detecting mouse position near clip edges (left 10px for start trim, right 10px for end trim) and adjusting clip startTime/duration. Add 'Split at Playhead' button in toolbar or context menu that divides the selected clip at playheadPosition into two clips with updated durations. Add 'Merge Clips' context menu option for adjacent same-type clips that combines them into one clip with summed duration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement keyframe animation panel for position, scale, opacity, and rotation",
+      "acceptanceCriteria": [
+        "A 'Keyframes' tab or section appears in the right properties panel for selected clips",
+        "Users can add, move, and delete keyframe markers at specific timeline positions",
+        "Keyframe diamonds are rendered on the clip's track row in the timeline",
+        "Supported animatable properties include at minimum: opacity, scale, X/Y position"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editor/PropertiesPanel.tsx",
+          "operation": "modify",
+          "description": "Add 'Keyframes' tab section that displays animatable properties (Opacity, Scale, Position X, Position Y, Rotation) with 'Add Keyframe' buttons next to each property. Show a mini-timeline strip for each property with keyframe diamond markers. Clicking 'Add Keyframe' creates a keyframe at the current playheadPosition with the current property value. Keyframes are stored in the clip object in EditorContext as an array { time, property, value }. Allow dragging keyframe diamonds to change their time position and clicking to select/delete."
+        },
+        {
+          "path": "frontend/src/components/editor/TimelinePanel.tsx",
+          "operation": "modify",
+          "description": "Render keyframe diamond markers on clip blocks in the timeline at their respective time positions. Overlay diamonds above/below the clip block for each animatable property. Use distinct colors or icons for different property types (opacity, scale, position, rotation)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build Video Effects library panel with blur, glitch, cinematic LUTs, color grading, vignette, and intensity controls",
+      "acceptanceCriteria": [
+        "Effects panel lists at least 6 named effects with thumbnail previews or icons",
+        "Clicking an effect with a clip selected marks the effect as applied on that clip",
+        "An intensity/strength slider appears for the applied effect in the properties panel",
+        "Applied effects are listed on the clip in the properties panel and can be removed"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editor/EffectsLibrary.tsx",
+          "operation": "create",
+          "description": "Create EffectsLibrary component displaying a grid of effect cards: Blur, Glitch, Cinematic LUT, Color Grading, Vignette, Sharpen, Noise. Each card has an icon, effect name, and 'Apply' button. Clicking 'Apply' with a clip selected adds the effect to the clip's effects array in EditorContext with default intensity 50%. Effects are stored as { effectId, name, intensity }. Show a toast notification 'Effect applied to clip'."
+        },
+        {
+          "path": "frontend/src/components/editor/PropertiesPanel.tsx",
+          "operation": "modify",
+          "description": "Add 'Effects' section in PropertiesPanel that lists applied effects on the selected clip. Each effect entry shows the effect name, an intensity slider (0–100%), and a 'Remove' button. Adjusting the slider updates the effect's intensity value in EditorContext."
+        },
+        {
+          "path": "frontend/src/components/editor/ToolsPanel.tsx",
+          "operation": "modify",
+          "description": "Add 'Effects' tab that renders the EffectsLibrary component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Build Transitions effects library with fade, dissolve, wipe, zoom, glitch cut, slide, and drag-to-apply functionality",
+      "acceptanceCriteria": [
+        "Transitions panel shows at least 8 transition cards with name and icon",
+        "Dropping a transition onto a cut point between clips applies it and shows a transition block on the timeline",
+        "Duration of the transition is adjustable in the properties panel",
+        "Applied transitions can be removed via a context menu or delete key"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editor/TransitionsLibrary.tsx",
+          "operation": "create",
+          "description": "Create TransitionsLibrary component displaying a grid of transition cards: Fade, Dissolve, Cross Fade, Wipe (horizontal), Wipe (vertical), Zoom, Glitch Cut, Slide. Each card has an icon, transition name, and is draggable. Implement drag-and-drop: on dragStart, set transition data; on drop in TimelinePanel at a cut point between two clips, add a transition object to EditorContext with default duration 1 second. Transition object: { id, type, startTime, duration, fromClipId, toClipId }."
+        },
+        {
+          "path": "frontend/src/components/editor/TimelinePanel.tsx",
+          "operation": "modify",
+          "description": "Implement drop zone handling for transitions at cut points between adjacent clips on the same track. Render transition blocks as small overlapping rectangles between clips with transition icon. Right-clicking a transition shows a context menu with 'Delete Transition' option. Selecting a transition shows its properties in PropertiesPanel."
+        },
+        {
+          "path": "frontend/src/components/editor/PropertiesPanel.tsx",
+          "operation": "modify",
+          "description": "Add handling for selected transition objects: show transition type, duration slider (0.5–5 seconds), and 'Remove Transition' button."
+        },
+        {
+          "path": "frontend/src/components/editor/ToolsPanel.tsx",
+          "operation": "modify",
+          "description": "Add 'Transitions' tab that renders the TransitionsLibrary component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Build Audio Mixer panel with waveform visualization, volume/pan controls per track, and master fader",
+      "acceptanceCriteria": [
+        "Audio Mixer panel is accessible from the editor via a tab or button",
+        "Each audio track row shows a simulated waveform bar chart, a volume slider (0–100%), and a pan knob",
+        "Master volume fader controls overall output level",
+        "Mute and solo toggle buttons are present per track"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editor/AudioMixer.tsx",
+          "operation": "create",
+          "description": "Create AudioMixer component displaying audio tracks as horizontal rows. Each row includes: track name, a simulated waveform visualization (canvas-based bar chart using audio-mixer-preview.dim_800x400.png from frontend/public/assets/generated/audio-mixer-preview.dim_800x400.png as reference style), volume slider (0–100%), pan knob (left–center–right), mute button, solo button. At the bottom, include a master volume fader and master mute button. Audio track data (volume, pan, mute, solo) is stored in EditorContext tracks array. Simulated waveform uses random bar heights to represent audio amplitude."
+        },
+        {
+          "path": "frontend/src/components/editor/ToolsPanel.tsx",
+          "operation": "modify",
+          "description": "Add 'Audio Mixer' tab that renders the AudioMixer component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add speed control to clip properties supporting slow motion (0.1x) to time-lapse (8x)",
+      "acceptanceCriteria": [
+        "Selected video/audio clips show a Speed field in the properties panel",
+        "Speed values from 0.1x to 8x are accepted via slider or numeric input",
+        "Changing speed visually resizes the clip block on the timeline proportionally",
+        "A slow-motion label appears below 1x and a time-lapse label appears above 1x"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editor/PropertiesPanel.tsx",
+          "operation": "modify",
+          "description": "Add 'Speed' section in PropertiesPanel for video/audio clips. Display a speed slider (0.1x–8x) and numeric input. Show badge label 'Slow Motion' if speed < 1x or 'Time-Lapse' if speed > 1x. Changing speed updates the clip's speed property in EditorContext and recalculates the clip's display duration on the timeline (duration = originalDuration / speed). Timeline clip block width adjusts proportionally."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add Green Screen (Chroma Key) tool with color picker, tolerance slider, and spill suppression toggle",
+      "acceptanceCriteria": [
+        "Chroma Key is listed in the effects panel and can be applied to video clips",
+        "Properties show a color swatch (default green #00FF00), tolerance slider (0–100), and spill suppression toggle",
+        "Applied chroma key is listed in the clip's active effects list"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editor/EffectsLibrary.tsx",
+          "operation": "modify",
+          "description": "Add 'Chroma Key' effect card to the EffectsLibrary grid. Applying Chroma Key creates an effect object with default settings: { effectId: 'chroma-key', name: 'Chroma Key', keyColor: '#00FF00', tolerance: 30, spillSuppression: false }."
+        },
+        {
+          "path": "frontend/src/components/editor/PropertiesPanel.tsx",
+          "operation": "modify",
+          "description": "When a clip with Chroma Key effect is selected, show Chroma Key controls in the Effects section: color picker input (default #00FF00), tolerance slider (0–100), and spill suppression toggle switch. Updating these values modifies the effect object in EditorContext."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Add AI Tools panel with Auto Subtitles, Background Remover, and AI Voiceover feature cards with simulated progress",
+      "acceptanceCriteria": [
+        "AI Tools panel is accessible from the editor's left panel or toolbar",
+        "Three distinct cards are shown: Auto Subtitles, Background Remover, AI Voiceover",
+        "Each card has an icon, 1-sentence description, and an action button",
+        "Clicking the action button shows a simulated progress animation or a 'Processing…' state followed by a success toast"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editor/AITools.tsx",
+          "operation": "create",
+          "description": "Create AITools component displaying three feature cards in a vertical list: Auto Subtitles (icon, description 'Automatically generate subtitles from speech', 'Generate' button), Background Remover (icon, description 'Remove video background with AI', 'Remove Background' button), AI Voiceover (icon, description 'Generate AI voiceover from text', 'Generate Voiceover' button). Clicking an action button triggers a simulated progress modal or inline spinner (3-second setTimeout), then shows a success toast 'Subtitles generated!' or 'Background removed!' or 'Voiceover added!'. No actual AI processing occurs; this is UI-only simulation."
+        },
+        {
+          "path": "frontend/src/components/editor/ToolsPanel.tsx",
+          "operation": "modify",
+          "description": "Add 'AI Tools' tab that renders the AITools component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Implement Export modal with resolution, format, quality options, and simulated progress bar",
+      "acceptanceCriteria": [
+        "Export button in the editor toolbar opens a modal dialog",
+        "Modal has dropdowns/selectors for resolution, format, and quality",
+        "Clicking 'Export' triggers a simulated progress bar (0–100% over 3–5 seconds)",
+        "On completion, a success message and a placeholder download button are shown"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editor/ExportModal.tsx",
+          "operation": "create",
+          "description": "Create ExportModal component with resolution dropdown (720p, 1080p, 4K), format dropdown (MP4, MOV, WebM, GIF), quality dropdown (Low, Medium, High), and 'Start Export' button. Clicking 'Start Export' closes the settings view and shows a progress bar animating from 0% to 100% over 4 seconds (simulated with setInterval). On completion, display success message 'Export complete!' and a 'Download' button (placeholder, no actual file download). Include a 'Close' button to dismiss the modal."
+        },
+        {
+          "path": "frontend/src/components/editor/EditorToolbar.tsx",
+          "operation": "modify",
+          "description": "Add 'Export' button in the toolbar that opens ExportModal via state management (modal open state)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Implement auto-save and unlimited undo/redo for editor state",
+      "acceptanceCriteria": [
+        "Ctrl+Z undoes the last editor action; Ctrl+Y / Ctrl+Shift+Z redoes it",
+        "History stack is maintained for the session with no hard limit",
+        "An auto-save indicator ('Saved' / 'Saving…') is visible in the editor header",
+        "Project state is saved to the backend canister on a timer and on key actions (add/remove clip, apply effect)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/contexts/EditorContext.tsx",
+          "operation": "modify",
+          "description": "Implement undo/redo history management: maintain a history array of state snapshots and a historyIndex pointer. On any state change (addClip, removeClip, updateClip, etc.), push a new snapshot to history and increment index. undo() decrements index and restores previous state; redo() increments index and restores next state. Add keyboard event listeners in a useEffect: Ctrl+Z for undo, Ctrl+Y and Ctrl+Shift+Z for redo. Trigger auto-save via useUpdateProject on state changes and every 30 seconds with a setInterval timer. Update autoSaveStatus state ('Saved', 'Saving…') displayed in EditorToolbar."
+        },
+        {
+          "path": "frontend/src/components/editor/EditorToolbar.tsx",
+          "operation": "modify",
+          "description": "Display auto-save status indicator from EditorContext ('Saved' or 'Saving…') next to the project title. Show undo/redo buttons with disabled state when history is empty."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Implement Collaboration Mode UI with simulated presence, Share Project button, and collaborator cursors",
+      "acceptanceCriteria": [
+        "Editor header shows 1–3 simulated collaborator avatars with initials",
+        "'Share Project' button is present and copies a mock shareable URL to clipboard on click",
+        "A toast confirms 'Link copied to clipboard'",
+        "Collaborator presence is clearly labeled as a UI feature (not requiring real-time backend sync)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editor/EditorToolbar.tsx",
+          "operation": "modify",
+          "description": "Add collaboration UI section in the toolbar: display 2–3 simulated collaborator avatar circles with initials (mock data: 'JD', 'AS', 'MT') using colored circles with random neon colors. Add 'Share Project' button that copies a mock shareable URL (window.location.href + '?share=true') to clipboard using navigator.clipboard.writeText and shows a toast 'Link copied to clipboard'. Include a tooltip or label '(Simulated presence)' near the avatars to indicate this is a UI prototype."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Build Help/Support page with FAQ, Getting Started guide, keyboard shortcuts, and contact form",
+      "acceptanceCriteria": [
+        "FAQ section shows at least 6 accordion-style Q&A entries",
+        "Getting Started section has 4–5 numbered step cards",
+        "Keyboard shortcuts table lists at least 10 shortcuts (undo, redo, split, play/pause, zoom, etc.)",
+        "Contact form validates required fields and shows a success message on submit"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Help.tsx",
+          "operation": "create",
+          "description": "Create Help/Support page with four sections: FAQ (6 accordion items: 'How do I create a project?', 'How do I add effects?', 'How do I export my video?', 'What formats are supported?', 'Can I collaborate with others?', 'How do I use keyframes?'), Getting Started guide (5 numbered step cards: 1. Create a project, 2. Add media to timeline, 3. Apply effects and transitions, 4. Adjust properties and keyframes, 5. Export your video), Keyboard Shortcuts table (10+ rows: Ctrl+Z Undo, Ctrl+Y Redo, Spacebar Play/Pause, S Split Clip, Delete Remove Clip, Ctrl+Plus Zoom In, Ctrl+Minus Zoom Out, Ctrl+S Save, E Export, Ctrl+Shift+A Add Track), and Contact/Feedback form (name, email, message textarea fields, submit button). Form validation ensures all fields are filled; on submit, show success toast 'Thank you for your feedback!' (no backend submission required)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for '/help' rendering the Help component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Implement Internet Identity authentication with login/logout, protected routes, and profile setup",
+      "acceptanceCriteria": [
+        "A Login button is present in the navigation bar for unauthenticated users",
+        "Attempting to access /dashboard or /editor while unauthenticated shows a login prompt or redirects",
+        "Internet Identity login flow is triggered on clicking Login",
+        "After successful authentication, user is taken to the Dashboard",
+        "Navigation bar shows user principal/avatar and a Logout button when authenticated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Use the authorization component to create a LoginButton component following the component's usage instructions. Button text shows 'Login' when unauthenticated, 'Logout' when authenticated. On login, trigger Internet Identity flow via useInternetIdentity hook. On logout, call clear() and clear React Query cache. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Use the authorization component to create a ProfileSetupModal component that checks if getCallerUserProfile() returns null. If null, show a modal prompting the user to enter their name. On submit, call saveCallerUserProfile({ name }). Follow the component's usage instructions to prevent modal flash by checking actorFetching and isFetched states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProtectedRoute.tsx",
+          "operation": "create",
+          "description": "Use the authorization component to create a ProtectedRoute wrapper component that checks authentication status using useInternetIdentity. If unauthenticated, render a centered login prompt with 'Please log in to access this page' message and a Login button. If authenticated, render children. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap Dashboard and Editor routes with ProtectedRoute component. Add LoginButton to the navigation bar (right side). When authenticated, show user profile name from getCallerUserProfile() and Logout button instead of Login button. Include ProfileSetupModal component rendered at the App level to prompt new users for their name after login."
+        },
+        {
+          "path": "frontend/src/hooks/useProjects.ts",
+          "operation": "modify",
+          "description": "Ensure all project CRUD hooks use the authorization component's useActor hook to access the authenticated actor instance. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "summary": "Integrate generated InfinityEdit logo, hero background, and features background texture into the UI",
+      "acceptanceCriteria": [
+        "Logo mark is displayed in the navigation bar across all pages",
+        "Hero background image is used as the Home page hero section background",
+        "Features background texture is applied as a subtle section background on the Features page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update navigation bar to display the infinityedit-logo.dim_256x64.png logo from frontend/public/assets/generated/infinityedit-logo.dim_256x64.png on the left side. Ensure the logo is visible across all pages."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Set the hero section background to use hero-bg.dim_1920x1080.png from frontend/public/assets/generated/hero-bg.dim_1920x1080.png as a background-image with background-size: cover and background-position: center."
+        },
+        {
+          "path": "frontend/src/pages/Features.tsx",
+          "operation": "modify",
+          "description": "Apply the features-bg-texture.dim_1920x600.png from frontend/public/assets/generated/features-bg-texture.dim_1920x600.png as a subtle background for the features hero section using background-image with low opacity overlay and background-repeat: repeat-x."
+        }
+      ]
+    }
+  ]
+}

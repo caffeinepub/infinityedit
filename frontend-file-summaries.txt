@@ -1,0 +1,15 @@
+{
+  "frontend/src/pages/Help.tsx": "Complete Help & Support page with FAQ accordion (8 items), Getting Started guide (5 steps), keyboard shortcuts table (12 shortcuts), and a contact/feedback form with validation and success state.",
+  "frontend/src/pages/Editor.tsx": "Protected Editor page that loads a project and renders the four-zone editor layout; fixed `useParams` to use the full registered route path `/editor-layout/editor/$projectId`.",
+  "frontend/src/components/editor/EditorToolbar.tsx": "Top toolbar for the editor with project title, auto-save status indicator, undo/redo buttons, simulated collaborator avatars, Share button (copies link to clipboard), and Export button that opens ExportModal.",
+  "frontend/src/components/editor/PreviewWindow.tsx": "Center preview area with simulated playback using refs to avoid passing a callback to `setPlayhead` (which only accepts a number), with play/pause controls and a time display.",
+  "frontend/src/components/editor/ToolsPanel.tsx": "Left panel with five tabs (Media, Effects, Transitions, Audio Mixer, AI Tools) using icon-only tab triggers, with a Media tab that lets users add sample clips to tracks.",
+  "frontend/src/components/editor/PropertiesPanel.tsx": "Right panel showing properties for the selected clip (opacity, scale, position, rotation, speed with slow-motion/time-lapse labels) plus Effects and Keyframes tabs; also handles selected transition properties.",
+  "frontend/src/components/editor/TimelinePanel.tsx": "Multi-track timeline with ruler, draggable clip blocks (fixed duplicate `style` attribute by merging into one), trim handles, playhead, zoom controls, split/merge context menu, and transition drop zones.",
+  "frontend/src/components/editor/EffectsLibrary.tsx": "Effects library panel listing 8 effects with valid lucide-react icons (replaced non-existent `Blur` with `Droplets` and `Key` with `ScanLine`), each with an Apply button that adds the effect to the selected clip.",
+  "frontend/src/components/editor/TransitionsLibrary.tsx": "Transitions library with 9 transition types displayed as a draggable grid; clicking applies the transition between the first two clips found on any track.",
+  "frontend/src/components/editor/AudioMixer.tsx": "Audio mixer panel with per-track waveform visualization (canvas-drawn), volume/pan sliders, mute/solo toggles, and a master volume fader.",
+  "frontend/src/components/editor/AITools.tsx": "AI Tools panel with three feature cards (Auto Subtitles, Background Remover, AI Voiceover) each showing a simulated progress bar and success state on click.",
+  "frontend/src/components/editor/ExportModal.tsx": "Export modal dialog with resolution/format/quality selectors, a simulated progress bar during export, and a completion screen with a placeholder Download button.",
+  "frontend/src/lib/utils.ts": "Utility file exporting the `cn` helper function that merges Tailwind class names using clsx and tailwind-merge."
+}

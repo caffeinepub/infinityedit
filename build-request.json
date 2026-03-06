@@ -1,0 +1,450 @@
+{
+  "kind": "build_request",
+  "title": "InfinityEdit — Professional Web-Based Video Editing Platform",
+  "projectName": "InfinityEdit",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a dark-mode professional UI with neon blue (#00BFFF) and purple (#9B59B6) accents, glassmorphism panels, smooth CSS transitions/animations, and a futuristic minimal aesthetic consistent across all pages. The design should resemble professional NLEs like Premiere Pro / DaVinci Resolve.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Dark mode professional interface (similar to Premiere Pro / DaVinci Resolve style)",
+          "Clean, futuristic design with neon blue and purple accents",
+          "Glassmorphism or minimal tech aesthetic",
+          "Smooth animations and transitions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages use a dark background (#0A0A0F or similar near-black) with neon blue and purple accent colors",
+        "Glass-effect cards/panels with backdrop-blur are visible throughout the UI",
+        "Page transitions and hover states are animated smoothly",
+        "UI is responsive across desktop (1920px+), tablet (768px), and mobile (375px) breakpoints"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a Home page with a full-viewport hero section featuring an animated/video-background, a bold headline introducing InfinityEdit, a CTA to get started or go to the editor, and a brief overview of key platform highlights below the fold.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Home page (hero section with video background)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section spans full viewport height with a looping animated/video-like background (CSS animation or canvas fallback)",
+        "Headline, subheadline, and at least one CTA button are displayed prominently",
+        "Below-fold section highlights 3–4 platform features with icons and short descriptions"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a Features page that showcases all major platform capabilities: unlimited layers, timeline editor, effects library, AI tools, collaboration, templates, and export options — each with an icon, title, and short description.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Features page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Features are organized in a responsive grid or alternating layout",
+        "Each feature card includes an icon, title, and 1–2 sentence description",
+        "AI tools, timeline, effects, and export sections are all represented"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a Pricing page with three tiers: Free, Pro, and Enterprise. Each tier should list included features, monthly price (or 'Contact Us' for Enterprise), and a CTA button. Highlight the Pro tier as recommended.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Pricing page (Free, Pro, Enterprise)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Three pricing cards are displayed side by side on desktop, stacked on mobile",
+        "Pro tier is visually highlighted (border glow, badge, or accent color)",
+        "Each card lists feature bullets and a CTA button",
+        "Free tier CTA links to the editor/dashboard; Enterprise CTA shows a 'Contact Us' label"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a user Dashboard page (accessible after login via Internet Identity) that displays the user's recent projects, a 'New Project' button, cloud storage usage indicator, and a templates section for YouTube, TikTok, and Instagram format presets.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "User account dashboard",
+          "Templates section (YouTube, TikTok, Instagram formats)",
+          "Cloud storage integration",
+          "Dashboard (after login)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard is protected and only accessible to authenticated users",
+        "Recent projects are listed with thumbnail placeholder, title, and last-edited date",
+        "'New Project' button navigates to the Editor interface",
+        "Template cards for YouTube (16:9), TikTok (9:16), and Instagram (1:1, 4:5) are shown with format labels",
+        "A storage usage bar or indicator is shown in the sidebar or header"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build the core Editor interface page with: a multi-track timeline at the bottom supporting unlimited video, audio, image, and text layers; a real-time preview window in the center; a tools/effects panel on the left; and a properties/keyframe panel on the right.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Unlimited video, audio, image, and text layers",
+          "Drag-and-drop timeline editor",
+          "Multi-track timeline with zoom in/out controls",
+          "Real-time preview window",
+          "Editor interface page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Editor layout has four distinct zones: top toolbar, center preview, left tools panel, right properties panel, and bottom timeline",
+        "Timeline supports multiple track rows (video, audio, image, text) rendered as colored blocks",
+        "Zoom in/out controls adjust the timeline's horizontal scale",
+        "Clicking a track block selects it and shows properties in the right panel",
+        "Timeline tracks can be added or removed dynamically"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement timeline editing interactions: drag-and-drop repositioning of clips on tracks, trimming (drag clip edges to shorten/extend), splitting a clip at the playhead position, and merging adjacent clips of the same type.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Drag-and-drop timeline editor",
+          "Advanced trimming, splitting, and merging tools"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clips can be dragged horizontally along their track row",
+        "Dragging a clip's left or right edge trims its start or end point",
+        "A 'Split' action at the current playhead position divides a selected clip into two",
+        "Adjacent same-type clips can be merged into one via a context menu or button"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement a keyframe animation panel: when a clip is selected, users can add keyframes on the timeline for properties such as position, scale, opacity, and rotation. Keyframes should be visually represented as diamond markers on the timeline.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Keyframe animation support"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 'Keyframes' tab or section appears in the right properties panel for selected clips",
+        "Users can add, move, and delete keyframe markers at specific timeline positions",
+        "Keyframe diamonds are rendered on the clip's track row in the timeline",
+        "Supported animatable properties include at minimum: opacity, scale, X/Y position"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Build a Video Effects library panel listing effects including blur, glitch, cinematic LUTs, color grading, and vignette. Each effect should be selectable and applied to a chosen clip, with adjustable intensity via a slider.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Video effects library (blur, glitch, cinematic LUTs, color grading)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Effects panel lists at least 6 named effects with thumbnail previews or icons",
+        "Clicking an effect with a clip selected marks the effect as applied on that clip",
+        "An intensity/strength slider appears for the applied effect in the properties panel",
+        "Applied effects are listed on the clip in the properties panel and can be removed"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Build a Transitions effects library panel with at least 8 transition types (e.g., fade, dissolve, wipe, zoom, glitch cut, slide). Transitions should be draggable onto the cut point between two adjacent clips on the timeline.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Transition effects library"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Transitions panel shows at least 8 transition cards with name and icon",
+        "Dropping a transition onto a cut point between clips applies it and shows a transition block on the timeline",
+        "Duration of the transition is adjustable in the properties panel",
+        "Applied transitions can be removed via a context menu or delete key"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Build an Audio Mixer panel displaying each audio track as a horizontal waveform visualization (simulated with a canvas/SVG bar pattern), with volume and pan controls per track, and a master volume fader.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Audio mixer with waveform display"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Audio Mixer panel is accessible from the editor via a tab or button",
+        "Each audio track row shows a simulated waveform bar chart, a volume slider (0–100%), and a pan knob",
+        "Master volume fader controls overall output level",
+        "Mute and solo toggle buttons are present per track"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Add speed control to clip properties: a speed multiplier input (e.g., 0.1x for slow motion up to 8x for time-lapse) that adjusts the apparent duration of a video or audio clip on the timeline.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Speed control (slow motion & time-lapse)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Selected video/audio clips show a Speed field in the properties panel",
+        "Speed values from 0.1x to 8x are accepted via slider or numeric input",
+        "Changing speed visually resizes the clip block on the timeline proportionally",
+        "A slow-motion label appears below 1x and a time-lapse label appears above 1x"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add a Green Screen (Chroma Key) tool in the effects panel: when applied to a video clip, it shows color picker to select the key color, a tolerance slider, and a spill suppression toggle.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Green screen (chroma key)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Chroma Key is listed in the effects panel and can be applied to video clips",
+        "Properties show a color swatch (default green #00FF00), tolerance slider (0–100), and spill suppression toggle",
+        "Applied chroma key is listed in the clip's active effects list"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Add an AI Tools panel in the editor with three feature cards: Auto Subtitles, Background Remover, and AI Voiceover. Each card should show a description, an action button, and a 'Coming Soon' or simulated progress state (since actual AI processing is not available on-chain).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "AI tools (auto subtitles, background remover, AI voiceover)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "AI Tools panel is accessible from the editor's left panel or toolbar",
+        "Three distinct cards are shown: Auto Subtitles, Background Remover, AI Voiceover",
+        "Each card has an icon, 1-sentence description, and an action button",
+        "Clicking the action button shows a simulated progress animation or a 'Processing…' state followed by a success toast"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Implement an Export modal accessible from the editor toolbar with options for: resolution (720p, 1080p, 4K), format (MP4, MOV, WebM, GIF), quality (low/medium/high), and a simulated export progress bar that completes after a few seconds.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "4K export and multiple format download options"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Export button in the editor toolbar opens a modal dialog",
+        "Modal has dropdowns/selectors for resolution, format, and quality",
+        "Clicking 'Export' triggers a simulated progress bar (0–100% over 3–5 seconds)",
+        "On completion, a success message and a placeholder download button are shown"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Implement auto-save and unlimited undo/redo for the editor state. Project state (tracks, clips, effects, keyframes) should be persisted to the backend automatically every 30 seconds and on significant changes. Undo/redo should step through the full history with Ctrl+Z / Ctrl+Y.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Auto-save project",
+          "Project history & undo/redo (unlimited)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Ctrl+Z undoes the last editor action; Ctrl+Y / Ctrl+Shift+Z redoes it",
+        "History stack is maintained for the session with no hard limit",
+        "An auto-save indicator ('Saved' / 'Saving…') is visible in the editor header",
+        "Project state is saved to the backend canister on a timer and on key actions (add/remove clip, apply effect)"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Implement a Collaboration Mode UI indicator and simulated presence system: show avatar icons in the editor header representing 'active collaborators' (mock data), a 'Share Project' button that copies a link, and a read-only 'Collaborator' cursor overlay placeholder.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Collaboration mode (multi-user editing)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Editor header shows 1–3 simulated collaborator avatars with initials",
+        "'Share Project' button is present and copies a mock shareable URL to clipboard on click",
+        "A toast confirms 'Link copied to clipboard'",
+        "Collaborator presence is clearly labeled as a UI feature (not requiring real-time backend sync)"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Build a Help/Support page with sections for: FAQ (at least 6 questions/answers about the editor), a Getting Started guide with step-by-step cards, a keyboard shortcuts reference table, and a contact/feedback form (name, email, message fields, submit button).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Help/Support page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "FAQ section shows at least 6 accordion-style Q&A entries",
+        "Getting Started section has 4–5 numbered step cards",
+        "Keyboard shortcuts table lists at least 10 shortcuts (undo, redo, split, play/pause, zoom, etc.)",
+        "Contact form validates required fields and shows a success message on submit"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Implement Internet Identity authentication. Unauthenticated users can browse Home, Features, Pricing, and Help pages. Accessing the Dashboard or Editor redirects to a login prompt using Internet Identity. After login, the user is redirected to the Dashboard.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Secure authentication system",
+          "Dashboard (after login)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A Login button is present in the navigation bar for unauthenticated users",
+        "Attempting to access /dashboard or /editor while unauthenticated shows a login prompt or redirects",
+        "Internet Identity login flow is triggered on clicking Login",
+        "After successful authentication, user is taken to the Dashboard",
+        "Navigation bar shows user principal/avatar and a Logout button when authenticated"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Implement backend data persistence for projects. The Motoko actor should store a list of projects per user (by principal), where each project has an ID, title, format preset, creation date, last-modified date, and a serialized JSON-like state blob for timeline data. Expose CRUD operations: createProject, getProjects, getProject, updateProject, deleteProject.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Auto-save project",
+          "Cloud storage integration",
+          "User account dashboard"
+        ]
+      },
+      "acceptanceCriteria": [
+        "createProject accepts a title and format, returns a new project ID",
+        "getProjects returns all projects for the calling principal",
+        "getProject returns a single project by ID (only if owned by caller)",
+        "updateProject accepts a project ID and updated state blob, updates last-modified timestamp",
+        "deleteProject removes a project by ID for the calling principal"
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Generate and use a custom InfinityEdit logo mark (abstract infinity symbol with neon gradient), a hero background image with a dark futuristic editing workspace aesthetic, and a features-section background texture.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make the interface look professional and industry-level"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logo mark is displayed in the navigation bar across all pages",
+        "Hero background image is used as the Home page hero section background",
+        "Features background texture is applied as a subtle section background on the Features page"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must reside in a single Motoko actor (backend/main.mo)",
+    "Do not use Next.js — use React with TypeScript as per platform stack",
+    "Real-time WebSocket-based collaboration is out of scope; collaboration is simulated UI only",
+    "Actual AI processing (subtitles, background removal, voiceover) cannot run on-chain — show simulated UI states only",
+    "Actual video decoding/rendering cannot run natively in-browser at full fidelity — the editor is a UI prototype with state management; do not attempt FFmpeg or WebCodecs integration",
+    "Do not edit files under frontend/src/hooks/ or frontend/src/components/ui (immutable paths)",
+    "Generated images must be served from frontend/public/assets/generated as static assets"
+  ],
+  "nonGoals": [
+    "Real-time multi-user collaborative editing with WebSockets",
+    "Actual video file upload, transcoding, or cloud processing",
+    "FFmpeg or WebCodecs-based real video rendering/export",
+    "AI model inference (OpenAI, Hugging Face, etc.) integrations",
+    "Third-party cloud storage (AWS S3, Google Drive) integration",
+    "Native mobile app",
+    "Email/SMS notifications",
+    "Payment processing or actual subscription billing"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Abstract infinity symbol logo mark with neon blue-to-purple gradient on a transparent/dark background (infinityedit-logo.dim_256x64.png)",
+      "Dark futuristic video editing workspace hero background — multiple glowing monitors, dark studio, neon light streaks in blue and purple (hero-bg.dim_1920x1080.png)",
+      "Subtle dark tech grid/hexagon texture for section backgrounds — very dark near-black with faint neon blue grid lines (features-bg-texture.dim_1920x600.png)",
+      "Abstract waveform and timeline graphic illustration in neon blue and purple on dark background, for the audio mixer feature card (audio-mixer-preview.dim_800x400.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-dark-mode-professional-ui-with-neon-blue-00bfff-and-purple-9b59b6-accents-glassmorphism-panels-smooth-css-transitions-animations-and-a-futuristic-minimal-aesthetic-consistent-across-all-pages-the-design-should-resemble-professional-nles-like-premiere-pro-davinci-resolve",
+      "featureTitle": "Implement a dark-mode professional UI with neon blue (#00BFFF) and purple (#9B59B6) accents, glassmorphism panels, smooth CSS transitions/animations, and a futuristic minimal aesthetic consistent across all pages. The design should resemble professional NLEs like Premiere Pro / DaVinci Resolve.",
+      "files": [
+        "frontend/src/components/GlassPanel.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-home-page-with-a-full-viewport-hero-section-featuring-an-animated-video-background-a-bold-headline-introducing-infinityedit-a-cta-to-get-started-or-go-to-the-editor-and-a-brief-overview-of-key-platform-highlights-below-the-fold",
+      "featureTitle": "Build a Home page with a full-viewport hero section featuring an animated/video-background, a bold headline introducing InfinityEdit, a CTA to get started or go to the editor, and a brief overview of key platform highlights below the fold.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Home.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-features-page-that-showcases-all-major-platform-capabilities-unlimited-layers-timeline-editor-effects-library-ai-tools-collaboration-templates-and-export-options-each-with-an-icon-title-and-short-description",
+      "featureTitle": "Build a Features page that showcases all major platform capabilities: unlimited layers, timeline editor, effects library, AI tools, collaboration, templates, and export options — each with an icon, title, and short description.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Features.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-pricing-page-with-three-tiers-free-pro-and-enterprise-each-tier-should-list-included-features-monthly-price-or-contact-us-for-enterprise-and-a-cta-button-highlight-the-pro-tier-as-recommended",
+      "featureTitle": "Build a Pricing page with three tiers: Free, Pro, and Enterprise. Each tier should list included features, monthly price (or 'Contact Us' for Enterprise), and a CTA button. Highlight the Pro tier as recommended.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Pricing.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-user-dashboard-page-accessible-after-login-via-internet-identity-that-displays-the-user-s-recent-projects-a-new-project-button-cloud-storage-usage-indicator-and-a-templates-section-for-youtube-tiktok-and-instagram-format-presets",
+      "featureTitle": "Build a user Dashboard page (accessible after login via Internet Identity) that displays the user's recent projects, a 'New Project' button, cloud storage usage indicator, and a templates section for YouTube, TikTok, and Instagram format presets.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/NewProjectModal.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-core-editor-interface-page-with-a-multi-track-timeline-at-the-bottom-supporting-unlimited-video-audio-image-and-text-layers-a-real-time-preview-window-in-the-center-a-tools-effects-panel-on-the-left-and-a-properties-keyframe-panel-on-the-right",
+      "featureTitle": "Build the core Editor interface page with: a multi-track timeline at the bottom supporting unlimited video, audio, image, and text layers; a real-time preview window in the center; a tools/effects panel on the left; and a properties/keyframe panel on the right.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/editor/EditorToolbar.tsx",
+        "frontend/src/components/editor/PreviewWindow.tsx",
+        "frontend/src/components/editor/PropertiesPanel.tsx",
+        "frontend/src/components/editor/TimelinePanel.tsx",
+        "frontend/src/components/editor/ToolsPanel.tsx",
+        "frontend/src/contexts/EditorContext.tsx",
+        "frontend/src/pages/Editor.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-timeline-editing-interactions-drag-and-drop-repositioning-of-clips-on-tracks-trimming-drag-clip-edges-to-shorten-extend-splitting-a-clip-at-the-playhead-position-and-merging-adjacent-clips-of-the-same-type",
+      "featureTitle": "Implement timeline editing interactions: drag-and-drop repositioning of clips on tracks, trimming (drag clip edges to shorten/extend), splitting a clip at the playhead position, and merging adjacent clips of the same type.",
+      "files": [
+        "frontend/src/components/editor/TimelinePanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-keyframe-animation-panel-when-a-clip-is-selected-users-can-add-keyframes-on-the-timeline-for-properties-such-as-position-scale-opacity-and-rotation-keyframes-should-be-visually-represented-as-diamond-markers-on-the-timeline",
+      "featureTitle": "Implement a keyframe animation panel: when a clip is selected, users can add keyframes on the timeline for properties such as position, scale, opacity, and rotation. Keyframes should be visually represented as diamond markers on the timeline.",
+      "files": [
+        "frontend/src/components/editor/PropertiesPanel.tsx",
+        "frontend/src/components/editor/TimelinePanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-video-effects-library-panel-listing-effects-including-blur-glitch-cinematic-luts-color-grading-and-vignette-each-effect-should-be-selectable-and-applied-to-a-chosen-clip-with-adjustable-intensity-via-a-slider",
+      "featureTitle": "Build a Video Effects library panel listing effects including blur, glitch, cinematic LUTs, color grading, and vignette. Each effect should be selectable and applied to a chosen clip, with adjustable intensity via a slider.",
+      "files": [
+        "frontend/src/components/editor/EffectsLibrary.tsx",
+        "frontend/src/components/editor/PropertiesPanel.tsx",
+        "frontend/src/components/editor/ToolsPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-transitions-effects-library-panel-with-at-least-8-transition-types-e-g-fade-dissolve-wipe-zoom-glitch-cut-slide-transitions-should-be-draggable-onto-the-cut-point-between-two-adjacent-clips-on-the-timeline",
+      "featureTitle": "Build a Transitions effects library panel with at least 8 transition types (e.g., fade, dissolve, wipe, zoom, glitch cut, slide). Transitions should be draggable onto the cut point between two adjacent clips on the timeline.",
+      "files": [
+        "frontend/src/components/editor/PropertiesPanel.tsx",
+        "frontend/src/components/editor/TimelinePanel.tsx",
+        "frontend/src/components/editor/ToolsPanel.tsx",
+        "frontend/src/components/editor/TransitionsLibrary.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-audio-mixer-panel-displaying-each-audio-track-as-a-horizontal-waveform-visualization-simulated-with-a-canvas-svg-bar-pattern-with-volume-and-pan-controls-per-track-and-a-master-volume-fader",
+      "featureTitle": "Build an Audio Mixer panel displaying each audio track as a horizontal waveform visualization (simulated with a canvas/SVG bar pattern), with volume and pan controls per track, and a master volume fader.",
+      "files": [
+        "frontend/src/components/editor/AudioMixer.tsx",
+        "frontend/src/components/editor/ToolsPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-speed-control-to-clip-properties-a-speed-multiplier-input-e-g-0-1x-for-slow-motion-up-to-8x-for-time-lapse-that-adjusts-the-apparent-duration-of-a-video-or-audio-clip-on-the-timeline",
+      "featureTitle": "Add speed control to clip properties: a speed multiplier input (e.g., 0.1x for slow motion up to 8x for time-lapse) that adjusts the apparent duration of a video or audio clip on the timeline.",
+      "files": [
+        "frontend/src/components/editor/PropertiesPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-green-screen-chroma-key-tool-in-the-effects-panel-when-applied-to-a-video-clip-it-shows-color-picker-to-select-the-key-color-a-tolerance-slider-and-a-spill-suppression-toggle",
+      "featureTitle": "Add a Green Screen (Chroma Key) tool in the effects panel: when applied to a video clip, it shows color picker to select the key color, a tolerance slider, and a spill suppression toggle.",
+      "files": [
+        "frontend/src/components/editor/EffectsLibrary.tsx",
+        "frontend/src/components/editor/PropertiesPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-ai-tools-panel-in-the-editor-with-three-feature-cards-auto-subtitles-background-remover-and-ai-voiceover-each-card-should-show-a-description-an-action-button-and-a-coming-soon-or-simulated-progress-state-since-actual-ai-processing-is-not-available-on-chain",
+      "featureTitle": "Add an AI Tools panel in the editor with three feature cards: Auto Subtitles, Background Remover, and AI Voiceover. Each card should show a description, an action button, and a 'Coming Soon' or simulated progress state (since actual AI processing is not available on-chain).",
+      "files": [
+        "frontend/src/components/editor/AITools.tsx",
+        "frontend/src/components/editor/ToolsPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-export-modal-accessible-from-the-editor-toolbar-with-options-for-resolution-720p-1080p-4k-format-mp4-mov-webm-gif-quality-low-medium-high-and-a-simulated-export-progress-bar-that-completes-after-a-few-seconds",
+      "featureTitle": "Implement an Export modal accessible from the editor toolbar with options for: resolution (720p, 1080p, 4K), format (MP4, MOV, WebM, GIF), quality (low/medium/high), and a simulated export progress bar that completes after a few seconds.",
+      "files": [
+        "frontend/src/components/editor/EditorToolbar.tsx",
+        "frontend/src/components/editor/ExportModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-auto-save-and-unlimited-undo-redo-for-the-editor-state-project-state-tracks-clips-effects-keyframes-should-be-persisted-to-the-backend-automatically-every-30-seconds-and-on-significant-changes-undo-redo-should-step-through-the-full-history-with-ctrl-z-ctrl-y",
+      "featureTitle": "Implement auto-save and unlimited undo/redo for the editor state. Project state (tracks, clips, effects, keyframes) should be persisted to the backend automatically every 30 seconds and on significant changes. Undo/redo should step through the full history with Ctrl+Z / Ctrl+Y.",
+      "files": [
+        "frontend/src/components/editor/EditorToolbar.tsx",
+        "frontend/src/contexts/EditorContext.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-collaboration-mode-ui-indicator-and-simulated-presence-system-show-avatar-icons-in-the-editor-header-representing-active-collaborators-mock-data-a-share-project-button-that-copies-a-link-and-a-read-only-collaborator-cursor-overlay-placeholder",
+      "featureTitle": "Implement a Collaboration Mode UI indicator and simulated presence system: show avatar icons in the editor header representing 'active collaborators' (mock data), a 'Share Project' button that copies a link, and a read-only 'Collaborator' cursor overlay placeholder.",
+      "files": [
+        "frontend/src/components/editor/EditorToolbar.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-help-support-page-with-sections-for-faq-at-least-6-questions-answers-about-the-editor-a-getting-started-guide-with-step-by-step-cards-a-keyboard-shortcuts-reference-table-and-a-contact-feedback-form-name-email-message-fields-submit-button",
+      "featureTitle": "Build a Help/Support page with sections for: FAQ (at least 6 questions/answers about the editor), a Getting Started guide with step-by-step cards, a keyboard shortcuts reference table, and a contact/feedback form (name, email, message fields, submit button).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Help.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-internet-identity-authentication-unauthenticated-users-can-browse-home-features-pricing-and-help-pages-accessing-the-dashboard-or-editor-redirects-to-a-login-prompt-using-internet-identity-after-login-the-user-is-redirected-to-the-dashboard",
+      "featureTitle": "Implement Internet Identity authentication. Unauthenticated users can browse Home, Features, Pricing, and Help pages. Accessing the Dashboard or Editor redirects to a login prompt using Internet Identity. After login, the user is redirected to the Dashboard.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/components/ProtectedRoute.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-use-a-custom-infinityedit-logo-mark-abstract-infinity-symbol-with-neon-gradient-a-hero-background-image-with-a-dark-futuristic-editing-workspace-aesthetic-and-a-features-section-background-texture",
+      "featureTitle": "Generate and use a custom InfinityEdit logo mark (abstract infinity symbol with neon gradient), a hero background image with a dark futuristic editing workspace aesthetic, and a features-section background texture.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Features.tsx",
+        "frontend/src/pages/Home.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
